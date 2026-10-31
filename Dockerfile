@@ -1,4 +1,4 @@
-FROM docker.io/dbgate/dbgate:7.3.2@sha256:fc68e7c433963bff17af7372ce87f4b94873551a1c1b124220c8c04a22a80311 AS upstream
+FROM docker.io/dbgate/dbgate:7.3.3@sha256:c9b3c97af5cde488e2e722e8d96bbd80ded3ca7013deb2e14c8f095ae818e6d3 AS upstream
 
 # cloudron/base 6 ships no Node (base 5 carried 24.19.0 at /usr/local/node-24.19.0). The package
 # now brings Node itself, from the official image (24.22.1, the 2026-10-20 security release), at a
@@ -7,7 +7,7 @@ FROM docker.io/library/node:24.22.1-bookworm-slim@sha256:2dd9a4f758e173b65fee153
 
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
 
-ARG DBGATE_VERSION=7.3.2
+ARG DBGATE_VERSION=7.3.3
 ENV DBGATE_VERSION=${DBGATE_VERSION}
 
 # The upstream tree is preserved at its own expected path deliberately: DbGate's own

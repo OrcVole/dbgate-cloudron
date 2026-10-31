@@ -1,3 +1,12 @@
+[1.1.3]
+- SQLite connections work again. Release 1.1.2 shipped a SQLite engine built for a different Node.js ABI than the runtime (127 against 137), so opening a SQLite database failed with "Database connection closed". Connections to other engines were unaffected.
+
+- Upstream dbgate 7.3.2 to 7.3.3. Refreshed light and dark themes, buttons, menus and dialogs, fixes for
+  Redis key counts and stream pagination, disabled MongoDB column filters still being applied, export
+  downloads failing when the workspace is in a hidden directory, and failed SSH tunnel connections leaving
+  background processes running and using excessive memory (issue #1605).
+- Security: upstream 7.3.3 "addressed multiple security issues" (no detail published in the release notes).
+
 [1.1.2]
 
 - Base image cloudron/base 6.0.0 to 6.0.1: Ubuntu security updates, including the removal of the
