@@ -1,6 +1,6 @@
 {
   "id": "io.github.orcvole.dbgate",
-  "dockerImage": "ghcr.io/orcvole/dbgate-cloudron@sha256:abd024370c97550d03035746ecc78d279c55f7125d8f960c8cbe531869f9c47e",
+  "dockerImage": "ghcr.io/orcvole/dbgate-cloudron@sha256:26757327b5e4dd7d1f024ab2e2064a814949eb0490b26e5d508fb87365dba7ad",
   "title": "DbGate",
   "author": "OrcVole",
   "tagline": "SQL and NoSQL client for the databases behind your apps",
@@ -8,8 +8,8 @@
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
   "icon": "file://logo.png",
-  "version": "1.1.3",
-  "upstreamVersion": "7.3.3",
+  "version": "1.1.4",
+  "upstreamVersion": "7.3.6",
   "healthCheckPath": "/health",
   "httpPort": 3000,
   "addons": {

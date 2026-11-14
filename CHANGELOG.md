@@ -1,3 +1,17 @@
+[1.1.4]
+
+- Upstream dbgate 7.3.3 to 7.3.6 (7.3.4, 7.3.5 and 7.3.6).
+- Excel export and import no longer fail with "cannot save file" (issue #1610).
+- Duplicate database connection processes could close a live connection; fixed (issue #1621).
+- MySQL and MariaDB: changing a column (CHANGE/MODIFY COLUMN) no longer drops parts of the column definition
+  or wrongly quotes expression defaults. Spatial column SRIDs are now supported in column definitions and
+  schema analysis.
+- The table editor can reorder columns by drag and drop (MySQL, MariaDB, ClickHouse, Firebird).
+- Environment variables ending in `_FILE` (Docker secrets) are now supported upstream. If one is set in
+  `/app/data/env` and its file cannot be read, DbGate now refuses to start. This package sets none itself.
+- Browser storage is now kept separate for each web root, so several DbGate instances can share one domain.
+- Security: no security fixes are listed in the 7.3.4, 7.3.5 or 7.3.6 release notes.
+
 [1.1.3]
 - SQLite connections work again. Release 1.1.2 shipped a SQLite engine built for a different Node.js ABI than the runtime (127 against 137), so opening a SQLite database failed with "Database connection closed". Connections to other engines were unaffected.
 
