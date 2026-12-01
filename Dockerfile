@@ -1,13 +1,13 @@
-FROM docker.io/dbgate/dbgate:7.3.6@sha256:adb32bb7e0de948d1ffccbc9639014741e1f6d750f7fddd800af651777922953 AS upstream
+FROM docker.io/dbgate/dbgate:7.3.7@sha256:098af65d331385ccb4df54b328284a12f0b8083c2594e3dd041a6b27b699875f AS upstream
 
 # cloudron/base 6 ships no Node (base 5 carried 24.19.0 at /usr/local/node-24.19.0). The package
-# now brings Node itself, from the official image (24.22.1, the 2026-10-20 security release), at a
+# now brings Node itself, from the official image (24.22.3, the 2026-11-11 security release), at a
 # versioned path of its own.
-FROM docker.io/library/node:24.22.1-bookworm-slim@sha256:2dd9a4f758e173b65fee15388f7706af6fb01ef50cf7a2c0538711d67a6981ae AS node
+FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS node
 
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
 
-ARG DBGATE_VERSION=7.3.6
+ARG DBGATE_VERSION=7.3.7
 ENV DBGATE_VERSION=${DBGATE_VERSION}
 
 # The upstream tree is preserved at its own expected path deliberately: DbGate's own
@@ -18,19 +18,19 @@ COPY --from=upstream /home/dbgate-docker /home/dbgate-docker
 
 # Node at the path start.sh has always used. Owned by this package now, not by the base, so a
 # future base bump cannot move it (field guide #291). The gate execs the exact runtime path.
-COPY --from=node /usr/local/bin/node /usr/local/node-24.22.1/bin/node
+COPY --from=node /usr/local/bin/node /usr/local/node-24.22.3/bin/node
 RUN set -e; \
-    ldd /usr/local/node-24.22.1/bin/node; \
-    if ldd /usr/local/node-24.22.1/bin/node 2>&1 | grep -q 'not found'; then echo "FATAL: node links a missing library"; exit 1; fi; \
-    test "$(/usr/local/node-24.22.1/bin/node --version)" = "v24.22.1"; \
-    echo "BUILD GATE OK: node v24.22.1 at the runtime path"
+    ldd /usr/local/node-24.22.3/bin/node; \
+    if ldd /usr/local/node-24.22.3/bin/node 2>&1 | grep -q 'not found'; then echo "FATAL: node links a missing library"; exit 1; fi; \
+    test "$(/usr/local/node-24.22.3/bin/node --version)" = "v24.22.3"; \
+    echo "BUILD GATE OK: node v24.22.3 at the runtime path"
 
 COPY start.sh /app/code/start.sh
 RUN chmod 0755 /app/code/start.sh
 
 # Build-time gate: prove the copied tree actually boots on this base, not merely that it
 # links. Native modules from the upstream image's Node build must load under the package's
-# Node 24.22.1, at the path start.sh uses.
+# Node 24.22.3, at the path start.sh uses.
 #
 # gotcha #36 in reverse: the SHELL instruction is SILENTLY IGNORED under OCI image format
 # ("SHELL is not supported for OCI image format... Must use docker format", observed on
@@ -44,7 +44,7 @@ RUN chmod 0755 /app/code/start.sh
 # degrade to a no-op under either shell.
 RUN set -e; \
     cd /home/dbgate-docker; \
-    export WORKSPACE_DIR=/tmp/dbgate-buildcheck HOME=/tmp/dbgate-buildcheck PORT=3000 PATH=/usr/local/node-24.22.1/bin:$PATH; \
+    export WORKSPACE_DIR=/tmp/dbgate-buildcheck HOME=/tmp/dbgate-buildcheck PORT=3000 PATH=/usr/local/node-24.22.3/bin:$PATH; \
     mkdir -p "$WORKSPACE_DIR"; \
     node bundle.js --listen-api & \
     pid=$!; \

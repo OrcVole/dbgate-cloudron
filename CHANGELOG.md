@@ -1,3 +1,22 @@
+[1.1.5]
+
+- Upstream dbgate 7.3.6 to 7.3.7.
+- Node.js 24.22.1 to 24.22.3, a security release of 2026-11-11 (HTTP/2, TLS and others).
+- Data grid rows can be copied as a Markdown table (issue #1634).
+- MySQL and MariaDB: a new advanced connection option enables the cleartext password plugin, for servers that
+  require it (for example PAM or LDAP sign-in). It is off unless you tick it; use it only with SSL.
+- JSONL rows containing the characters U+2028, U+2029 or U+0085 are no longer split into several rows
+  (issue #1636).
+- Environment variables ending in `_FILE` in `/app/data/env` (issue #1626): standard file path variables such as
+  `SSL_CERT_FILE` and `AWS_CONFIG_FILE` are now passed through instead of being read as secrets. A secret file
+  larger than 64 KiB is now rejected, and DbGate then refuses to start, as it already does for a file it cannot
+  read. To recover, put the app in recovery mode and correct or remove the variable in `/app/data/env`. This package
+  sets no such variable itself.
+- SQL Server columns whose user-defined type the login cannot see are no longer missing.
+- Cassandra SSL options are now passed to the client.
+- Fixed the position of the in-cell dropdown in the data grid after scrolling, and a splitter drawn over dialogs.
+- Security: no security fixes are listed in the 7.3.7 release notes.
+
 [1.1.4]
 
 - Upstream dbgate 7.3.3 to 7.3.6 (7.3.4, 7.3.5 and 7.3.6).
