@@ -1,3 +1,9 @@
+[1.1.6]
+
+- Base image cloudron/base 6.0.2 (Ubuntu security updates).
+- Node.js 24.24.0 (upstream security release of 7 December 2026).
+- Upstream dbgate is unchanged at 7.3.7.
+
 [1.1.5]
 
 - Upstream dbgate 7.3.6 to 7.3.7.
