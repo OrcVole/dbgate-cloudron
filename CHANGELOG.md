@@ -1,3 +1,19 @@
+[1.1.7]
+
+- Upstream dbgate 7.3.7 to 7.4.0.
+- Security: upstream's release notes say "Addressed multiple security issues" without naming them. From the commits:
+  - Result sets are now tied to the user who created them, so another signed-in user who learns the id can no longer
+    read the rows (GHSA-xjfh-5q49-39f5).
+  - Query statistics and database login test results are now sent only to the browser tab that asked, not to every
+    event stream (GHSA-xjfh-5q49-39f5, GHSA-297r-vfh5-2xqc).
+  - A crafted `__proto__` key in a JSON script could read and write arbitrary files; fixed (GHSA-3c4w-gp54-phvr).
+  - MongoDB: a crafted collection name could run code on the DbGate server with export rights only; fixed
+    (GHSA-9934-rfjh-39m3).
+- Table charts and PNG/SVG chart export are added upstream as Premium features; they are not part of this community
+  package.
+- The data grid toolbar shows all its buttons as soon as a table is opened.
+- Base image cloudron/base 6.0.3.
+
 [1.1.6]
 
 - Base image cloudron/base 6.0.2 (Ubuntu security updates).
